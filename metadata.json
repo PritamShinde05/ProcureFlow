@@ -1,0 +1,6 @@
+{
+  "name": "ProcureFlow",
+  "description": "Multi-tenant enterprise procurement management system built with Laravel, Blade, Tailwind CSS, Alpine.js, and MySQL 8.0.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

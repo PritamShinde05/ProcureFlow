@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "ProcureFlow Vendor API v1",
+    "_postman_id": "a71b9f3c-1102-4a8e-9b1f-9f88e1000001",
+    "description": "Sanctum REST API collection for external vendors integrating with ProcureFlow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Issue Vendor Token",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/auth/token", "host": ["{{baseUrl}}"], "path": ["auth", "token"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"vendor1@supply.test\",\n  \"password\": \"Password123!\",\n  \"device_name\": \"postman-client\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Invited Open RFQs",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/rfqs", "host": ["{{baseUrl}}"], "path": ["rfqs"] }
+      }
+    },
+    {
+      "name": "Get RFQ Detail",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/rfqs/1", "host": ["{{baseUrl}}"], "path": ["rfqs", "1"] }
+      }
+    },
+    {
+      "name": "Submit / Update Sealed Quote",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/rfqs/1/quote", "host": ["{{baseUrl}}"], "path": ["rfqs", "1", "quote"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"delivery_days\": 7,\n  \"validity_days\": 30,\n  \"notes\": \"Submitted via API\",\n  \"items\": [\n    { \"pr_item_id\": 5, \"unit_price\": 750.00 }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "List My Quotes",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/quotes", "host": ["{{baseUrl}}"], "path": ["quotes"] }
+      }
+    },
+    {
+      "name": "List My Purchase Orders",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/purchase-orders", "host": ["{{baseUrl}}"], "path": ["purchase-orders"] }
+      }
+    },
+    {
+      "name": "Submit Invoice Against PO",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/purchase-orders/1/invoices", "host": ["{{baseUrl}}"], "path": ["purchase-orders", "1", "invoices"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invoice_number\": \"INV-POSTMAN-001\",\n  \"items\": [\n    { \"po_item_id\": 1, \"quantity\": 10, \"unit_price\": 190.00 }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Invoice Match Status",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/invoices/1", "host": ["{{baseUrl}}"], "path": ["invoices", "1"] }
+      }
+    },
+    {
+      "name": "Revoke Token",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{baseUrl}}/auth/token", "host": ["{{baseUrl}}"], "path": ["auth", "token"] }
+      }
+    }
+  ]
+}
